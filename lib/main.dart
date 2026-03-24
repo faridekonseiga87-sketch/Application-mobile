@@ -13,7 +13,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Quiz App',
-      // On définit HomeScreen comme page de démarrage
+
       home:const HomeScreen(), 
     );
   }

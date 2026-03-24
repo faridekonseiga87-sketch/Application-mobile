@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
 import 'package:quiz_app/screen/quiz_screen.dart';
 import 'package:quiz_app/screen/home_screen.dart';
+import 'package:quiz_app/services/score_service.dart'; 
 
 class ResultatScreen extends StatelessWidget {
   const ResultatScreen({
@@ -15,17 +16,20 @@ class ResultatScreen extends StatelessWidget {
   final int total;
   final String levelName;
 
+ 
   Future<Map<String, dynamic>> _handleHighScore() async {
-    final prefs = await SharedPreferences.getInstance();
-    String recordKey = 'high_score_$levelName'; 
-    int highScore = prefs.getInt(recordKey) ?? 0;
+    final String levelKey = levelName.toUpperCase();
+
+    
+    int highScore = await ScoreService.getHighScore(levelKey);
     bool isNewRecord = false;
 
     if (score > highScore) {
+      await ScoreService.saveHighScore(levelKey, score);
       highScore = score;
-      await prefs.setInt(recordKey, highScore);
       isNewRecord = true;
     }
+
     return {'record': highScore, 'isNew': isNewRecord};
   }
 
@@ -52,15 +56,24 @@ class ResultatScreen extends StatelessWidget {
             Text(mention, style: const TextStyle(fontSize: 38, fontWeight: FontWeight.bold, color: Color(0xFFFFD700))),
             const SizedBox(height: 20),
             
+          
             FutureBuilder<Map<String, dynamic>>(
               future: _handleHighScore(),
               builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                   return const SizedBox(height: 40, child: CircularProgressIndicator(color: Color(0xFFFFD700), strokeWidth: 2));
+                }
+                
                 int record = snapshot.data?['record'] ?? 0;
                 bool isNew = snapshot.data?['isNew'] ?? false;
+                
                 return Column(
                   children: [
-                    if (isNew) const Text("🔥 NOUVEAU RECORD !", style: TextStyle(color: Colors.orangeAccent, fontWeight: FontWeight.bold)),
-                    Text("Record ($levelName) : $record / $total", style: const TextStyle(color: Colors.white54)),
+                    if (isNew) 
+                      const Text("🔥 NOUVEAU RECORD !", 
+                        style: TextStyle(color: Colors.orangeAccent, fontWeight: FontWeight.bold, letterSpacing: 1.2)),
+                    Text("Record ($levelName) : $record / $total", 
+                      style: const TextStyle(color: Colors.white54)),
                   ],
                 );
               },
@@ -68,6 +81,7 @@ class ResultatScreen extends StatelessWidget {
 
             const SizedBox(height: 40),
 
+            
             Stack(
               alignment: Alignment.center,
               children: [
@@ -85,6 +99,8 @@ class ResultatScreen extends StatelessWidget {
             ),
             
             const SizedBox(height: 60),
+            
+            
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 40),
               child: Column(

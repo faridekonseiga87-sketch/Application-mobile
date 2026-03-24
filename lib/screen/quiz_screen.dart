@@ -24,7 +24,7 @@ class _QuizScreenState extends State<QuizScreen> {
   @override
   void initState() {
     super.initState();
-    // Mélange des questions pour ce niveau précis
+    
     currentQuestions = List.from(questionsParNiveau[widget.chosenLevel] ?? [])
       ..shuffle(); 
     _startTimer();

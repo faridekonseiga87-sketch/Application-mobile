@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:quiz_app/screen/difficulte_screen.dart';
-import 'package:quiz_app/screen/quiz_screen.dart'; // Pour la navigation
+
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -8,68 +8,68 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // On retire l'AppBar pour un look plein écran comme sur l'image
-      backgroundColor: Colors.black, // Fond noir global
+      
+      backgroundColor: Colors.black, 
       body: Container(
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 25.0),
-        // Le dégradé subtil en arrière-plan (du rouge très sombre au noir)
+       
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFF1A0101), // Rouge très sombre en haut (image_7.png)
-              Colors.black,       // Noir en bas (image_7.png)
+              Color.fromARGB(255, 206, 91, 91),
+              Color(0xFF009E49),      
             ],
-            stops: [0.0, 0.4], // Le dégradé s'estompe rapidement vers le noir
+            stops: [0.1, 0.4], 
           ),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const Spacer(flex: 2), // Pousse le contenu vers le centre
+            const Spacer(flex: 2), 
 
-            // --- L'ICÔNE D'ÉTOILE DANS LE CERCLE ---
+           
             Container(
               padding: const EdgeInsets.all(5.0),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: const Color(0xFFFFD700), // Or/Jaune doré (image_7.png)
+                  color: const Color(0xFFFFD700), 
                   width: 3.0,
                 ),
               ),
               child: const Icon(
                 Icons.star_rounded,
                 size: 90.0,
-                color: Color(0xFFFFD700), // Or/Jaune doré (image_7.png)
+                color: Color(0xFFFFD700),
               ),
             ),
             
             const SizedBox(height: 50.0),
 
-            // --- LE TITRE PRINCIPAL ---
+            
             RichText(
               textAlign: TextAlign.center,
               text: const TextSpan(
-                style: TextStyle(height: 1.2), // Espacement des lignes
+                style: TextStyle(height: 1.2), 
                 children: [
                   TextSpan(
-                    text: 'Quiz\n', // Texte 'Quiz'
+                    text: 'Quiz\n',
                     style: TextStyle(
-                      fontFamily: 'Serif', // Utiliser une police Serif si disponible
-                      color: Colors.white, // Blanc (image_7.png)
+                      fontFamily: 'Serif', 
+                      color: Colors.white, 
                       fontSize: 50.0,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   TextSpan(
-                    text: 'Révolution', // Texte 'Révolution'
+                    text: 'Révolution', 
                     style: TextStyle(
                       fontFamily: 'Serif', 
-                      color: Color(0xFFFFD700), // Or/Jaune doré (image_7.png)
+                      color: Color(0xFFFFD700), 
                       fontSize: 50.0,
                       fontWeight: FontWeight.bold,
                     ),
@@ -80,54 +80,53 @@ class HomeScreen extends StatelessWidget {
 
             const SizedBox(height: 20.0),
 
-            // --- LE SOUS-TITRE (Populaire et Progressiste) ---
+           
             const Text(
-              'P O P U L A I R E   E T   P R O G R E S S I S T E', // Espacement manuel pour correspondre à l'image_7.png
+              '    P O P U L A I R E  E T  P R O G R E S S I S T E',
               style: TextStyle(
-                color: Colors.white38, // Blanc très transparent (image_7.png)
-                fontSize: 13.0,
+                color: Colors.white70, 
+                fontSize: 15.0,
                 fontWeight: FontWeight.w400,
-                letterSpacing: 2.0, // Espacement des lettres
+                letterSpacing: 2.0, 
               ),
               textAlign: TextAlign.center,
             ),
 
-            const Spacer(flex: 3), // Pousse le texte de description vers le bas
+            const Spacer(flex: 3), 
 
-            // --- LA DESCRIPTION TEXTUELLE ---
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 10.0),
               child: Text(
                 'Évaluez vos connaissances sur les idéaux, valeurs et principes de la Révolution Populaire du Burkina Faso sous Thomas Sankara.',
                 style: TextStyle(
-                  color: Colors.white70, // Blanc semi-transparent (image_7.png)
+                  color: Colors.white70, 
                   fontSize: 18.0,
-                  height: 1.5, // Espacement des lignes plus important pour la lisibilité (image_7.png)
+                  height: 1.5, 
                 ),
                 textAlign: TextAlign.center,
               ),
             ),
 
-            const Spacer(flex: 1), // Espace avant le bouton
+            const Spacer(flex: 1), 
 
-            // --- LE BOUTON COMMENCER (Ajouté pour la fonctionnalité) ---
+            
             SizedBox(
               width: double.infinity,
               height: 60.0,
               child: ElevatedButton(
                 onPressed: () {
-                  // Navigation vers la page du Quiz
+                 
                   Navigator.push(
                     context,
                     MaterialPageRoute(builder: (context) => const DifficultyScreen()),
                   );
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFFFD700), // Fond Jaune doré (image_7.png)
-                  foregroundColor: Colors.black, // Texte Noir (image_7.png)
+                  backgroundColor: const Color(0xFFFFD700), 
+                  foregroundColor: Colors.black,
                   elevation: 5.0,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30.0), // Bords très arrondis (image_7.png)
+                    borderRadius: BorderRadius.circular(30.0), 
                   ),
                 ),
                 child: const Text(
@@ -141,7 +140,7 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 40.0), // Espace en bas de l'écran
+            const SizedBox(height: 40.0), 
           ],
         ),
       ),

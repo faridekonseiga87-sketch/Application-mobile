@@ -20,7 +20,7 @@ class NextButton extends StatelessWidget {
         height: 50,
         width: double.infinity,
         child: Card(
-          color: onPressed != null ? const Color.fromARGB(255, 25, 236, 71) : const Color.fromARGB(255, 247, 245, 244),
+          color: onPressed != null ? const  Color(0xFF009E49) : const Color.fromARGB(255, 254, 255, 255),
           child: Center(
             child: Text(
               label,
